@@ -43,6 +43,7 @@ func NewUpdater() *Updater {
 		"spaceship":   newSpaceshipProvider(),
 		"tencentcloud": newTencentcloudProvider(),
 		"trafficroute": newTrafficrouteProvider(),
+		"vercel":      newVercelProvider(),
 	}
 	return &Updater{providers: providers}
 }
