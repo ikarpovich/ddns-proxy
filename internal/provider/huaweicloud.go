@@ -241,7 +241,7 @@ func (p *huaweicloudProvider) signRequest(req *http.Request, ak, sk string, payl
 
 	canonicalHeaders := make([]string, 0, len(signedHeaders))
 	for _, header := range signedHeaders {
-		value := req.Header.Get(http.CanonicalHeaderKey(header))
+		value := req.Header.Get(header)
 		if strings.EqualFold(header, "host") {
 			value = req.Host
 		}
