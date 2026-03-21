@@ -23,6 +23,7 @@ func NewUpdater() *Updater {
 		"callback":   newCallbackProvider(),
 		"alidns":     newAlidnsProvider(),
 		"aliesa":     newAliesaProvider(),
+		"baiducloud": newBaiducloudProvider(),
 	}
 	return &Updater{providers: providers}
 }
