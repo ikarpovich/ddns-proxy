@@ -54,13 +54,17 @@ See `config.example.yaml`.
 go run ./cmd/ddns-proxy -config config.example.yaml
 ```
 
+## Run (Docker)
+
+```bash
+docker run --rm -p 8080:8080 \
+  -v "$(pwd)/config.example.yaml:/config.yaml:ro" \
+  ghcr.io/ikarpovich/ddns-proxy:latest \
+  -config /config.yaml
+```
+
 ## Test
 
 ```bash
 go test ./...
 ```
-
-## Roadmap
-
-- add native implementations for all planned providers in the registry list
-- keep each provider isolated behind the same update interface
