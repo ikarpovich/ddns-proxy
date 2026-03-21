@@ -21,6 +21,7 @@ func NewUpdater() *Updater {
 	providers := map[string]providerImpl{
 		"cloudflare": newCloudflareProvider(),
 		"callback":   newCallbackProvider(),
+		"alidns":     newAlidnsProvider(),
 	}
 	return &Updater{providers: providers}
 }
