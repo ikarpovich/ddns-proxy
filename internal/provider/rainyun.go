@@ -184,7 +184,7 @@ func (p *rainyunProvider) request(ctx context.Context, token, method, path strin
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	var apiResp rainyunResp
 	if err := json.NewDecoder(resp.Body).Decode(&apiResp); err != nil {

@@ -160,7 +160,7 @@ func (p *porkbunProvider) request(ctx context.Context, endpoint string, payload 
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	raw, err := io.ReadAll(res.Body)
 	if err != nil {

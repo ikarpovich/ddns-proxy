@@ -170,7 +170,7 @@ func (p *spaceshipProvider) request(ctx context.Context, apiKey, apiSecret, meth
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	payloadBytes, err := io.ReadAll(res.Body)
 	if err != nil {
