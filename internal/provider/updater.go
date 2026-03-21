@@ -30,6 +30,7 @@ func NewUpdater() *Updater {
 		"dynv6":      newDynv6Provider(),
 		"edgeone":    newEdgeoneProvider(),
 		"eranet":     newEranetProvider(),
+		"gcore":      newGcoreProvider(),
 	}
 	return &Updater{providers: providers}
 }
