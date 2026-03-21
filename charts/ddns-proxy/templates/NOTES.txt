@@ -1,0 +1,9 @@
+1. Get the service endpoint:
+
+   kubectl get svc -n {{ .Release.Namespace }} {{ include "ddns-proxy.fullname" . }}
+
+2. Verify health endpoints:
+
+   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "ddns-proxy.fullname" . }} 8080:{{ .Values.service.port }}
+   curl -sS http://127.0.0.1:8080/healthz
+   curl -sS http://127.0.0.1:8080/readyz
