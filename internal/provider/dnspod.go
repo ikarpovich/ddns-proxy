@@ -149,7 +149,7 @@ func (p *dnspodProvider) do(ctx context.Context, secretID, secretKey, action str
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {

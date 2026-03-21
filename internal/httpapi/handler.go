@@ -51,7 +51,7 @@ func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
 
 	var req updateRequest
 	if r.Body != nil {
-		defer r.Body.Close()
+		defer func() { _ = r.Body.Close() }()
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil && !errors.Is(err, io.EOF) && !errors.Is(err, http.ErrBodyReadAfterClose) {
 			writeJSON(w, http.StatusBadRequest, response{Status: "error", Message: "invalid json body"})
 			return

@@ -33,7 +33,7 @@ func TestEdgeOneCreateRecord(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		actions = append(actions, r.Header.Get("X-TC-Action"))
 		body, _ := io.ReadAll(r.Body)
-		defer r.Body.Close()
+		defer func() { _ = r.Body.Close() }()
 		switch r.Header.Get("X-TC-Action") {
 		case "DescribeZones":
 			_ = json.NewEncoder(w).Encode(map[string]any{"Response": map[string]any{"TotalCount": 1, "Zones": []map[string]string{{"ZoneId": "zone-1", "ZoneName": "example.com"}}}})

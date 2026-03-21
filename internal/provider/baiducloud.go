@@ -190,7 +190,7 @@ func (p *baiducloudProvider) request(ctx context.Context, accessKeyID, accessSec
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	if res.StatusCode >= 300 {
 		return fmt.Errorf("baiducloud http status %d", res.StatusCode)
 	}

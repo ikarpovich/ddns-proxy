@@ -26,8 +26,8 @@ func TestEranetCreateARecord(t *testing.T) {
 	calls := 0
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
-		switch {
-		case r.URL.Path == "/api/Dns/DescribeRecordIndex":
+		switch r.URL.Path {
+		case "/api/Dns/DescribeRecordIndex":
 			if got := r.URL.Query().Get("Domain"); got != "example.com" {
 				t.Fatalf("domain query = %q", got)
 			}
@@ -35,7 +35,7 @@ func TestEranetCreateARecord(t *testing.T) {
 				t.Fatalf("host query = %q", got)
 			}
 			_, _ = w.Write([]byte(`{"RequestId":"1","Id":0,"error":"","Data":[]}`))
-		case r.URL.Path == "/api/Dns/AddDomainRecord":
+		case "/api/Dns/AddDomainRecord":
 			if got := r.URL.Query().Get("Type"); got != "A" {
 				t.Fatalf("type query = %q", got)
 			}
@@ -61,10 +61,10 @@ func TestEranetCreateARecord(t *testing.T) {
 
 func TestEranetUpdateAAAARecordWithCustomID(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch {
-		case r.URL.Path == "/api/Dns/DescribeRecordIndex":
+		switch r.URL.Path {
+		case "/api/Dns/DescribeRecordIndex":
 			_, _ = w.Write([]byte(`{"RequestId":"1","Id":0,"error":"","Data":[{"id":10,"domain":"example.com","host":"home","type":"AAAA","value":"2001:db8::1"},{"id":22,"domain":"example.com","host":"home","type":"AAAA","value":"2001:db8::2"}]}`))
-		case r.URL.Path == "/api/Dns/UpdateDomainRecord":
+		case "/api/Dns/UpdateDomainRecord":
 			if got := r.URL.Query().Get("Type"); got != "AAAA" {
 				t.Fatalf("type query = %q", got)
 			}

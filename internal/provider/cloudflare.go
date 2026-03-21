@@ -143,7 +143,7 @@ func (p *cloudflareProvider) request(ctx context.Context, token, method, endpoin
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	if res.StatusCode >= 300 {
 		return fmt.Errorf("cloudflare http status %d", res.StatusCode)
 	}
