@@ -39,6 +39,7 @@ func NewUpdater() *Updater {
 		"namesilo":    newNamesiloProvider(),
 		"namecheap":   newNamecheapProvider(),
 		"rainyun":     newRainyunProvider(),
+		"porkbun":     newPorkbunProvider(),
 	}
 	return &Updater{providers: providers}
 }
