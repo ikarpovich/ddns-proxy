@@ -218,7 +218,7 @@ func (p *huaweicloudProvider) doRequest(ctx context.Context, endpoint, ak, sk, m
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
 		return err

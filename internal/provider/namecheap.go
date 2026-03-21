@@ -67,7 +67,7 @@ func (p *namecheapProvider) Update(ctx context.Context, client appconfig.ClientC
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	body, err := io.ReadAll(res.Body)
 	if err != nil {

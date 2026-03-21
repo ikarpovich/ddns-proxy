@@ -132,7 +132,7 @@ func (p *nameComProvider) do(ctx context.Context, username, token, method, endpo
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	if res.StatusCode >= 300 {
 		return fmt.Errorf("name.com http status %d", res.StatusCode)
 	}

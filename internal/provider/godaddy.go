@@ -84,7 +84,7 @@ func (p *godaddyProvider) Update(ctx context.Context, client appconfig.ClientCon
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode >= 300 {
 		b, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
