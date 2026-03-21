@@ -17,10 +17,14 @@ const cloudflareBaseURL = "https://api.cloudflare.com/client/v4"
 
 type cloudflareProvider struct {
 	httpClient *http.Client
+	baseURL    string
 }
 
 func newCloudflareProvider() *cloudflareProvider {
-	return &cloudflareProvider{httpClient: &http.Client{}}
+	return &cloudflareProvider{
+		httpClient: &http.Client{},
+		baseURL:    cloudflareBaseURL,
+	}
 }
 
 func (p *cloudflareProvider) Update(ctx context.Context, client appconfig.ClientConfig, ip netip.Addr) error {
@@ -62,7 +66,7 @@ func (p *cloudflareProvider) findZoneID(ctx context.Context, token, domain strin
 			ID string `json:"id"`
 		} `json:"result"`
 	}{}
-	u := cloudflareBaseURL + "/zones?" + url.Values{"name": []string{domain}}.Encode()
+	u := p.baseURL + "/zones?" + url.Values{"name": []string{domain}}.Encode()
 	if err := p.request(ctx, token, http.MethodGet, u, nil, &resp); err != nil {
 		return "", err
 	}
@@ -79,7 +83,7 @@ func (p *cloudflareProvider) findRecordID(ctx context.Context, token, zoneID, re
 			ID string `json:"id"`
 		} `json:"result"`
 	}{}
-	u := cloudflareBaseURL + "/zones/" + zoneID + "/dns_records?" + url.Values{"type": []string{recordType}, "name": []string{name}}.Encode()
+	u := p.baseURL + "/zones/" + zoneID + "/dns_records?" + url.Values{"type": []string{recordType}, "name": []string{name}}.Encode()
 	if err := p.request(ctx, token, http.MethodGet, u, nil, &resp); err != nil {
 		return "", err
 	}
@@ -94,7 +98,7 @@ func (p *cloudflareProvider) createRecord(ctx context.Context, token, zoneID, re
 	resp := struct {
 		Success bool `json:"success"`
 	}{}
-	u := cloudflareBaseURL + "/zones/" + zoneID + "/dns_records"
+	u := p.baseURL + "/zones/" + zoneID + "/dns_records"
 	if err := p.request(ctx, token, http.MethodPost, u, body, &resp); err != nil {
 		return err
 	}
@@ -109,7 +113,7 @@ func (p *cloudflareProvider) updateRecord(ctx context.Context, token, zoneID, re
 	resp := struct {
 		Success bool `json:"success"`
 	}{}
-	u := cloudflareBaseURL + "/zones/" + zoneID + "/dns_records/" + recordID
+	u := p.baseURL + "/zones/" + zoneID + "/dns_records/" + recordID
 	if err := p.request(ctx, token, http.MethodPut, u, body, &resp); err != nil {
 		return err
 	}
