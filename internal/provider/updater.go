@@ -26,6 +26,7 @@ func NewUpdater() *Updater {
 		"baiducloud": newBaiducloudProvider(),
 		"dnsla":      newDnslaProvider(),
 		"dnspod":     newDnspodProvider(),
+		"dynadot":    newDynadotProvider(),
 	}
 	return &Updater{providers: providers}
 }
