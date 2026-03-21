@@ -63,6 +63,52 @@ docker run --rm -p 8080:8080 \
   -config /config.yaml
 ```
 
+## Run (Helm)
+
+Chart path:
+- `charts/ddns-proxy`
+
+Create a values file with runtime config:
+
+```yaml
+image:
+  repository: ghcr.io/ikarpovich/ddns-proxy
+  tag: v0.1.1
+
+config:
+  server:
+    listen_addr: ":8080"
+    trusted_proxy_cidrs: []
+    read_timeout: 10s
+    write_timeout: 15s
+  clients:
+    - name: node1
+      token: replace-me
+      provider: cloudflare
+      record:
+        domain: example.com
+        sub_domain: home
+      credentials:
+        secret: replace-me
+```
+
+Install:
+
+```bash
+helm upgrade --install ddns-proxy ./charts/ddns-proxy \
+  --namespace ddns-proxy \
+  --create-namespace \
+  -f values.yaml
+```
+
+Probe check:
+
+```bash
+kubectl -n ddns-proxy port-forward svc/ddns-proxy 8080:8080
+curl -sS http://127.0.0.1:8080/healthz
+curl -sS http://127.0.0.1:8080/readyz
+```
+
 ## Test
 
 ```bash
