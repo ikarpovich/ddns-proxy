@@ -18,9 +18,11 @@ type Updater struct {
 }
 
 func NewUpdater() *Updater {
-	return &Updater{providers: map[string]providerImpl{
+	providers := map[string]providerImpl{
 		"cloudflare": newCloudflareProvider(),
-	}}
+		"callback":   newCallbackProvider(),
+	}
+	return &Updater{providers: providers}
 }
 
 func (u *Updater) Update(client appconfig.ClientConfig, ip netip.Addr) error {
