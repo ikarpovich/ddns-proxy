@@ -22,6 +22,7 @@ func NewUpdater() *Updater {
 		"cloudflare": newCloudflareProvider(),
 		"callback":   newCallbackProvider(),
 		"alidns":     newAlidnsProvider(),
+		"aliesa":     newAliesaProvider(),
 	}
 	return &Updater{providers: providers}
 }
