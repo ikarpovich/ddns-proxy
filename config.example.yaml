@@ -1,0 +1,16 @@
+server:
+  listen_addr: ":8080"
+  trusted_proxy_cidrs: []
+  read_timeout: 10s
+  write_timeout: 15s
+
+clients:
+  - name: node-a
+    token: replace-with-random-token
+    provider: cloudflare
+    record:
+      domain: example.com
+      sub_domain: home
+      custom_params: ""
+    credentials:
+      token: cloudflare-api-token
