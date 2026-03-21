@@ -25,6 +25,7 @@ func NewUpdater() *Updater {
 		"aliesa":     newAliesaProvider(),
 		"baiducloud": newBaiducloudProvider(),
 		"dnsla":      newDnslaProvider(),
+		"dnspod":     newDnspodProvider(),
 	}
 	return &Updater{providers: providers}
 }
