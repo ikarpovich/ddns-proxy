@@ -1,0 +1,33 @@
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-title-escapes: '\\<*_&'
+
+categories:
+  - title: 'Features'
+    labels:
+      - 'feature'
+  - title: 'Fixes'
+    labels:
+      - 'fix'
+  - title: 'Maintenance'
+    labels:
+      - 'chore'
+
+version-resolver:
+  major:
+    labels:
+      - 'major'
+  minor:
+    labels:
+      - 'feature'
+  patch:
+    labels:
+      - 'fix'
+      - 'chore'
+  default: patch
+
+template: |
+  ## Changes
+
+  $CHANGES
