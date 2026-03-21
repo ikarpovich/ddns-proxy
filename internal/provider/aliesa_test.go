@@ -46,7 +46,7 @@ func TestAliesaCreateRecord(t *testing.T) {
 			if got := r.URL.Query().Get("SiteName"); got != "example.com" {
 				t.Fatalf("site name = %q", got)
 			}
-			w.Write([]byte(`{"TotalCount":1,"Sites":[{"SiteId":11,"SiteName":"example.com","AccessType":"DNS"}]}`))
+			_, _ = w.Write([]byte(`{"TotalCount":1,"Sites":[{"SiteId":11,"SiteName":"example.com","AccessType":"DNS"}]}`))
 		case "ListRecords":
 			if got := r.URL.Query().Get("SiteId"); got != "11" {
 				t.Fatalf("site id = %q", got)
@@ -57,7 +57,7 @@ func TestAliesaCreateRecord(t *testing.T) {
 			if got := r.URL.Query().Get("Type"); got != "A" {
 				t.Fatalf("type = %q", got)
 			}
-			w.Write([]byte(`{"TotalCount":0,"Records":[]}`))
+			_, _ = w.Write([]byte(`{"TotalCount":0,"Records":[]}`))
 		case "CreateRecord":
 			if got := r.URL.Query().Get("Ttl"); got != "600" {
 				t.Fatalf("ttl = %q", got)
@@ -65,7 +65,7 @@ func TestAliesaCreateRecord(t *testing.T) {
 			if got := r.URL.Query().Get("Data"); got != `{"Value":"1.1.1.1"}` {
 				t.Fatalf("data = %q", got)
 			}
-			w.Write([]byte(`{"RecordId":123}`))
+			_, _ = w.Write([]byte(`{"RecordId":123}`))
 		default:
 			t.Fatalf("unexpected action: %s", r.URL.Query().Get("Action"))
 		}
@@ -91,7 +91,7 @@ func TestAliesaUpdateRecordIPv6(t *testing.T) {
 			if got := r.URL.Query().Get("Type"); got != "AAAA" {
 				t.Fatalf("type = %q", got)
 			}
-			w.Write([]byte(`{"TotalCount":1,"Records":[{"RecordId":7,"RecordName":"home.example.com","Data":{"Value":"2001:db8::2"}}]}`))
+			_, _ = w.Write([]byte(`{"TotalCount":1,"Records":[{"RecordId":7,"RecordName":"home.example.com","Data":{"Value":"2001:db8::2"}}]}`))
 		case "UpdateRecord":
 			if got := r.URL.Query().Get("RecordId"); got != "7" {
 				t.Fatalf("record id = %q", got)
@@ -99,7 +99,7 @@ func TestAliesaUpdateRecordIPv6(t *testing.T) {
 			if got := r.URL.Query().Get("Data"); got != `{"Value":"2001:db8::1"}` {
 				t.Fatalf("data = %q", got)
 			}
-			w.Write([]byte(`{"RecordId":0}`))
+			_, _ = w.Write([]byte(`{"RecordId":0}`))
 		default:
 			t.Fatalf("unexpected action: %s", r.URL.Query().Get("Action"))
 		}
@@ -130,7 +130,7 @@ func TestAliesaMissingSite(t *testing.T) {
 		if r.URL.Query().Get("Action") != "ListSites" {
 			t.Fatalf("unexpected action: %s", r.URL.Query().Get("Action"))
 		}
-		w.Write([]byte(`{"TotalCount":0,"Sites":[]}`))
+		_, _ = w.Write([]byte(`{"TotalCount":0,"Sites":[]}`))
 	}))
 	defer ts.Close()
 
