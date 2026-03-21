@@ -1,0 +1,39 @@
+package provider
+
+import (
+	"context"
+	"fmt"
+	"net/netip"
+	"sort"
+
+	appconfig "github.com/ikarpovich/ddns-proxy/internal/config"
+)
+
+type providerImpl interface {
+	Update(ctx context.Context, client appconfig.ClientConfig, ip netip.Addr) error
+}
+
+type Updater struct {
+	providers map[string]providerImpl
+}
+
+func NewUpdater() *Updater {
+	return &Updater{providers: map[string]providerImpl{
+		"cloudflare": newCloudflareProvider(),
+	}}
+}
+
+func (u *Updater) Update(client appconfig.ClientConfig, ip netip.Addr) error {
+	name := sanitizeProviderName(client.Provider)
+	impl, ok := u.providers[name]
+	if !ok {
+		return fmt.Errorf("provider %q is not implemented yet", name)
+	}
+	return impl.Update(context.Background(), client, ip)
+}
+
+func SupportedProviders() []string {
+	providers := knownProviders()
+	sort.Strings(providers)
+	return providers
+}
