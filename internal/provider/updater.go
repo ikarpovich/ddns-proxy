@@ -31,6 +31,7 @@ func NewUpdater() *Updater {
 		"edgeone":    newEdgeoneProvider(),
 		"eranet":     newEranetProvider(),
 		"gcore":      newGcoreProvider(),
+		"godaddy":    newGoDaddyProvider(),
 	}
 	return &Updater{providers: providers}
 }
