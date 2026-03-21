@@ -28,6 +28,7 @@ func NewUpdater() *Updater {
 		"dnspod":     newDnspodProvider(),
 		"dynadot":    newDynadotProvider(),
 		"dynv6":      newDynv6Provider(),
+		"edgeone":    newEdgeoneProvider(),
 	}
 	return &Updater{providers: providers}
 }
