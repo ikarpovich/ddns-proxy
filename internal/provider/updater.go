@@ -29,6 +29,7 @@ func NewUpdater() *Updater {
 		"dynadot":    newDynadotProvider(),
 		"dynv6":      newDynv6Provider(),
 		"edgeone":    newEdgeoneProvider(),
+		"eranet":     newEranetProvider(),
 	}
 	return &Updater{providers: providers}
 }
