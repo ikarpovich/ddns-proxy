@@ -231,7 +231,7 @@ func (p *dnslaProvider) request(ctx context.Context, method, endpoint, id, secre
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	if res.StatusCode >= 300 {
 		return nil, fmt.Errorf("dnsla http status %d", res.StatusCode)

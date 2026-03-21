@@ -164,7 +164,7 @@ func (p *dynv6Provider) request(ctx context.Context, method, endpoint, token str
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	payloadBody, err := io.ReadAll(res.Body)
 	if err != nil {

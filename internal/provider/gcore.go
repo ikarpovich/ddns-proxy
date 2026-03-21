@@ -202,7 +202,7 @@ func (p *gcoreProvider) request(ctx context.Context, apiKey, method, endpoint st
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 300 {
 		return fmt.Errorf("gcore http status %d", resp.StatusCode)
 	}

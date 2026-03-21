@@ -78,7 +78,7 @@ func (p *dynadotProvider) Update(ctx context.Context, client appconfig.ClientCon
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	body, err := io.ReadAll(res.Body)
 	if err != nil {

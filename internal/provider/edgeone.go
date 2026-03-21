@@ -251,7 +251,7 @@ func (p *edgeOneProvider) request(ctx context.Context, secretID, secretKey, acti
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 300 {
 		return fmt.Errorf("edgeone http status %d", resp.StatusCode)
 	}
