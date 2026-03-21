@@ -242,7 +242,7 @@ func (p *trafficrouteProvider) do(ctx context.Context, accessID, secret, method,
 	if err != nil {
 		return err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	data, err := io.ReadAll(io.LimitReader(res.Body, 1<<20))
 	if err != nil {
