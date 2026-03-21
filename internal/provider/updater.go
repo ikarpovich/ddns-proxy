@@ -34,7 +34,7 @@ func NewUpdater() *Updater {
 		"godaddy":     newGoDaddyProvider(),
 		"huaweicloud": newHuaweicloudProvider(),
 		"name_com":    newNameComProvider(),
-		"nsone":       newNSOneProvider(),
+		"nsone":       newNsoneProvider(),
 	}
 	return &Updater{providers: providers}
 }
