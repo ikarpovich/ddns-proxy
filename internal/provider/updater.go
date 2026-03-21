@@ -42,6 +42,7 @@ func NewUpdater() *Updater {
 		"porkbun":     newPorkbunProvider(),
 		"spaceship":   newSpaceshipProvider(),
 		"tencentcloud": newTencentcloudProvider(),
+		"trafficroute": newTrafficrouteProvider(),
 	}
 	return &Updater{providers: providers}
 }
