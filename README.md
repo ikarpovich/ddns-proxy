@@ -26,6 +26,14 @@ When trusted proxies are configured, forwarded headers are honored only for trus
 Response:
 - JSON object: `status`, `message`, optional `client`
 
+### `GET /healthz`
+
+Unauthenticated liveness endpoint for orchestration probes.
+
+### `GET /readyz`
+
+Unauthenticated readiness endpoint for orchestration probes.
+
 ## Config
 
 Use one YAML file.

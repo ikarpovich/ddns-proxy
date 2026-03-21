@@ -64,3 +64,56 @@ func TestWriteJSON(t *testing.T) {
 		t.Fatalf("unmarshal: %v", err)
 	}
 }
+
+func TestHealthzRoute(t *testing.T) {
+	cfg := testConfig()
+	resolver, _ := ipresolver.New(nil)
+	h := New(cfg, resolver, provider.NewUpdater())
+	mux := http.NewServeMux()
+	h.Register(mux)
+
+	r := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+
+	if w.Code != http.StatusOK {
+		t.Fatalf("unexpected code: %d", w.Code)
+	}
+	var body response
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	if body.Status != "ok" || body.Message != "alive" {
+		t.Fatalf("unexpected body: %+v", body)
+	}
+}
+
+func TestReadyzRoute(t *testing.T) {
+	cfg := testConfig()
+	resolver, _ := ipresolver.New(nil)
+	h := New(cfg, resolver, provider.NewUpdater())
+	mux := http.NewServeMux()
+	h.Register(mux)
+
+	r := httptest.NewRequest(http.MethodGet, "/readyz", nil)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+
+	if w.Code != http.StatusOK {
+		t.Fatalf("unexpected code: %d", w.Code)
+	}
+}
+
+func TestReadyzNotReady(t *testing.T) {
+	h := New(nil, nil, nil)
+	mux := http.NewServeMux()
+	h.Register(mux)
+
+	r := httptest.NewRequest(http.MethodGet, "/readyz", nil)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("unexpected code: %d", w.Code)
+	}
+}

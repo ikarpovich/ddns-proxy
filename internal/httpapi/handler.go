@@ -34,7 +34,21 @@ func New(cfg *appconfig.Config, resolver *ipresolver.Resolver, updater *provider
 }
 
 func (h *Handler) Register(mux *http.ServeMux) {
+	mux.HandleFunc("GET /healthz", h.Healthz)
+	mux.HandleFunc("GET /readyz", h.Readyz)
 	mux.HandleFunc("POST /update", h.Update)
+}
+
+func (h *Handler) Healthz(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, response{Status: "ok", Message: "alive"})
+}
+
+func (h *Handler) Readyz(w http.ResponseWriter, _ *http.Request) {
+	if h.cfg == nil || h.resolver == nil || h.updater == nil {
+		writeJSON(w, http.StatusServiceUnavailable, response{Status: "error", Message: "not ready"})
+		return
+	}
+	writeJSON(w, http.StatusOK, response{Status: "ok", Message: "ready"})
 }
 
 func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
