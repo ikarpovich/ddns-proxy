@@ -40,6 +40,7 @@ func NewUpdater() *Updater {
 		"namecheap":   newNamecheapProvider(),
 		"rainyun":     newRainyunProvider(),
 		"porkbun":     newPorkbunProvider(),
+		"spaceship":   newSpaceshipProvider(),
 	}
 	return &Updater{providers: providers}
 }
