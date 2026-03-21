@@ -19,19 +19,20 @@ type Updater struct {
 
 func NewUpdater() *Updater {
 	providers := map[string]providerImpl{
-		"cloudflare": newCloudflareProvider(),
-		"callback":   newCallbackProvider(),
-		"alidns":     newAlidnsProvider(),
-		"aliesa":     newAliesaProvider(),
-		"baiducloud": newBaiducloudProvider(),
-		"dnsla":      newDnslaProvider(),
-		"dnspod":     newDnspodProvider(),
-		"dynadot":    newDynadotProvider(),
-		"dynv6":      newDynv6Provider(),
-		"edgeone":    newEdgeOneProvider(),
-		"eranet":     newEranetProvider(),
-		"gcore":      newGcoreProvider(),
-		"godaddy":    newGoDaddyProvider(),
+		"cloudflare":  newCloudflareProvider(),
+		"callback":    newCallbackProvider(),
+		"alidns":      newAlidnsProvider(),
+		"aliesa":      newAliesaProvider(),
+		"baiducloud":  newBaiducloudProvider(),
+		"dnsla":       newDnslaProvider(),
+		"dnspod":      newDnspodProvider(),
+		"dynadot":     newDynadotProvider(),
+		"dynv6":       newDynv6Provider(),
+		"edgeone":     newEdgeOneProvider(),
+		"eranet":      newEranetProvider(),
+		"gcore":       newGcoreProvider(),
+		"godaddy":     newGoDaddyProvider(),
+		"huaweicloud": newHuaweicloudProvider(),
 	}
 	return &Updater{providers: providers}
 }
