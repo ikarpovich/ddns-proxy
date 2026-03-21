@@ -228,7 +228,3 @@ func vercelRecordTypeForIP(ip netip.Addr) string {
 	}
 	return "A"
 }
-
-func vercelRecordName(record appconfig.RecordConfig) string {
-	return strings.TrimSpace(record.SubDomain)
-}
