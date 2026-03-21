@@ -28,7 +28,7 @@ func NewUpdater() *Updater {
 		"dnspod":     newDnspodProvider(),
 		"dynadot":    newDynadotProvider(),
 		"dynv6":      newDynv6Provider(),
-		"edgeone":    newEdgeoneProvider(),
+		"edgeone":    newEdgeOneProvider(),
 		"eranet":     newEranetProvider(),
 		"gcore":      newGcoreProvider(),
 		"godaddy":    newGoDaddyProvider(),
